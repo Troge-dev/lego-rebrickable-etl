@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+*.duckdb.wal
+*.tmp
+# Uncompressed inventory_parts.csv is >100 MB (tracked as .csv.gz instead)
+data/raw/inventory_parts.csv
