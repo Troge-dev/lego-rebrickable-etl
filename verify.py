@@ -68,3 +68,44 @@ con.sql("SELECT 'bad hex codes' AS check_name, COUNT(*) AS total FROM 'data/silv
 con.sql("SELECT 'sentinel colors' AS check_name, COUNT(*) AS total FROM 'data/silver/colors.parquet' WHERE is_sentinel_color").show()
 
 con.close()
+
+
+# Gold layer checks (run after gold.py)
+con = duckdb.connect("gold_warehouse.duckdb")
+
+
+# 6. Gold table row counts
+con.sql("SELECT 'gold_themes (expect 499)' AS check_name, COUNT(*) AS total FROM gold_themes").show()
+con.sql("SELECT 'gold_colors (expect 275)' AS check_name, COUNT(*) AS total FROM gold_colors").show()
+con.sql("SELECT 'gold_parts (expect 65077)' AS check_name, COUNT(*) AS total FROM gold_parts").show()
+con.sql("SELECT 'gold_sets (expect 28891)' AS check_name, COUNT(*) AS total FROM gold_sets").show()
+con.sql("SELECT 'gold_minifigs (expect 17421)' AS check_name, COUNT(*) AS total FROM gold_minifigs").show()
+con.sql("SELECT 'gold_set_bom (expect 1264025)' AS check_name, COUNT(*) AS total FROM gold_set_bom").show()
+
+
+# 7. Total brick quantity (Silver and Gold must match, expect 4734101)
+con.sql("SELECT 'silver set_bom quantity' AS check_name, SUM(quantity) AS total FROM 'data/silver/set_bom.parquet'").show()
+con.sql("SELECT 'gold_set_bom total_qty' AS check_name, SUM(total_qty) AS total FROM gold_set_bom").show()
+
+
+# 8. Missing UUID checks (expect 0)
+con.sql("SELECT 'gold_sets without set_uuid' AS check_name, COUNT(*) AS total FROM gold_sets WHERE set_uuid IS NULL").show()
+con.sql("SELECT 'gold_minifigs without minifig_uuid' AS check_name, COUNT(*) AS total FROM gold_minifigs WHERE minifig_uuid IS NULL").show()
+
+
+# 9. Gold summary Parquet row counts
+con.sql("SELECT 'sets_by_year.parquet' AS check_name, COUNT(*) AS total FROM 'data/gold/sets_by_year.parquet'").show()
+con.sql("SELECT 'sets_by_theme.parquet' AS check_name, COUNT(*) AS total FROM 'data/gold/sets_by_theme.parquet'").show()
+con.sql("SELECT 'color_usage.parquet' AS check_name, COUNT(*) AS total FROM 'data/gold/color_usage.parquet'").show()
+con.sql("SELECT 'part_category_usage.parquet' AS check_name, COUNT(*) AS total FROM 'data/gold/part_category_usage.parquet'").show()
+con.sql("SELECT 'top_parts.parquet' AS check_name, COUNT(*) AS total FROM 'data/gold/top_parts.parquet'").show()
+con.sql("SELECT 'top_sets.parquet' AS check_name, COUNT(*) AS total FROM 'data/gold/top_sets.parquet'").show()
+con.sql("SELECT 'minifig_summary.parquet' AS check_name, COUNT(*) AS total FROM 'data/gold/minifig_summary.parquet'").show()
+
+
+# 10. Sample rows from Gold summary Parquets
+con.sql("SELECT * FROM 'data/gold/sets_by_year.parquet' ORDER BY year DESC LIMIT 5").show()
+con.sql("SELECT * FROM 'data/gold/sets_by_theme.parquet' LIMIT 5").show()
+con.sql("SELECT * FROM 'data/gold/color_usage.parquet' LIMIT 5").show()
+
+con.close()
