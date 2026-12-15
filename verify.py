@@ -7,7 +7,7 @@ import duckdb
 con = duckdb.connect()
 
 
-# ---------- 1. Row counts: the Bronze number and the Silver number must be the same ----------
+# 1. Row counts: the Bronze number and the Silver number must be the same 
 con.sql("SELECT 'themes - bronze (expect 499)' AS check_name, COUNT(*) AS total FROM 'data/bronze/themes.parquet'").show()
 con.sql("SELECT 'themes - silver' AS check_name, COUNT(*) AS total FROM 'data/silver/themes.parquet'").show()
 
@@ -33,7 +33,7 @@ con.sql("SELECT 'minifigs - bronze' AS check_name, COUNT(*) AS total FROM 'data/
 con.sql("SELECT 'minifigs - silver' AS check_name, COUNT(*) AS total FROM 'data/silver/minifigs.parquet'").show()
 
 
-# ---------- 2. Missing keys: every number below must be 0 ----------
+# 2. Missing keys: every number below must be 0 
 con.sql("SELECT 'themes without id' AS check_name, COUNT(*) AS total FROM 'data/silver/themes.parquet' WHERE id IS NULL").show()
 con.sql("SELECT 'colors without hex_rgb' AS check_name, COUNT(*) AS total FROM 'data/silver/colors.parquet' WHERE hex_rgb IS NULL").show()
 con.sql("SELECT 'parts without part_num' AS check_name, COUNT(*) AS total FROM 'data/silver/parts.parquet' WHERE part_num IS NULL").show()
@@ -41,7 +41,7 @@ con.sql("SELECT 'sets without set_num' AS check_name, COUNT(*) AS total FROM 'da
 con.sql("SELECT 'minifigs without fig_num' AS check_name, COUNT(*) AS total FROM 'data/silver/minifigs.parquet' WHERE fig_num IS NULL").show()
 
 
-# ---------- 3. Latest inventory version ----------
+# 3. Latest inventory version
 # Bronze has 48333 inventories (all versions, sets and minifigs).
 # Silver keeps only the latest inventory of each set (expect 28890).
 con.sql("SELECT 'inventories - bronze (all)' AS check_name, COUNT(*) AS total FROM 'data/bronze/inventories.parquet'").show()
@@ -51,7 +51,7 @@ con.sql("SELECT 'set_inventories - silver (latest only)' AS check_name, COUNT(*)
 con.sql("SELECT set_num, COUNT(*) AS times_found FROM 'data/silver/set_inventories.parquet' GROUP BY set_num HAVING COUNT(*) > 1").show()
 
 
-# ---------- 4. Orphans and the set BOM ----------
+# 4. Orphans and the set BOM 
 # Orphans are saved, not deleted (expect 6)
 con.sql("SELECT 'quarantine_orphans' AS check_name, COUNT(*) AS total FROM 'data/silver/quarantine_orphans.parquet'").show()
 
@@ -60,7 +60,7 @@ con.sql("SELECT 'set_bom rows' AS check_name, COUNT(*) AS total FROM 'data/silve
 con.sql("SELECT 'silver.parquet rows' AS check_name, COUNT(*) AS total FROM 'silver.parquet'").show()
 
 
-# ---------- 5. Colors ----------
+# 5. Colors 
 # Hex codes that are not like #XXXXXX (expect 0)
 con.sql("SELECT 'bad hex codes' AS check_name, COUNT(*) AS total FROM 'data/silver/colors.parquet' WHERE hex_rgb NOT LIKE '#______'").show()
 
