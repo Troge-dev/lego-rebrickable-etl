@@ -1,4 +1,15 @@
 import duckdb
+from pathlib import Path
+
+# Project directories
+BASE_DIR = Path(__file__).resolve().parent
+BRONZE_DIR = BASE_DIR / "data" / "bronze"
+SILVER_DIR = BASE_DIR / "data" / "silver"
+
+# Automatically create the Silver directory
+SILVER_DIR.mkdir(parents=True, exist_ok=True)
+
+con = duckdb.connect()
 
 con = duckdb.connect()
 
