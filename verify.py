@@ -1,8 +1,7 @@
 # verify.py - Bronze -> Silver section (Silver role)
 # Run from the project root after silver.py:  py verify.py
 #
-# Part 1: the Bronze and Silver row counts must match.
-#         Read the count in the footer of each table, e.g. "499 rows (20 shown)".
+# Part 1: exact row counts. Bronze and Silver must show the same number.
 # Part 2: key columns must not be NULL.
 #         Each check must print ONE row containing only false.
 
@@ -10,43 +9,43 @@ import duckdb
 
 con = duckdb.connect()
 
-print("========== PART 1: Row counts, Bronze vs Silver ==========")
+print("========== PART 1: Row counts, Bronze vs Silver (must match) ==========")
 
-print("themes (bronze, then silver)")
-con.sql("SELECT id FROM 'data/bronze/themes.parquet'").show()
-con.sql("SELECT id FROM 'data/silver/themes.parquet'").show()
+print("themes")
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'data/bronze/themes.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'data/silver/themes.parquet'").show()
 
-print("colors (bronze, then silver)")
-con.sql("SELECT id FROM 'data/bronze/colors.parquet'").show()
-con.sql("SELECT id FROM 'data/silver/colors.parquet'").show()
+print("colors")
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'data/bronze/colors.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'data/silver/colors.parquet'").show()
 
-print("part_categories (bronze, then silver)")
-con.sql("SELECT id FROM 'data/bronze/part_categories.parquet'").show()
-con.sql("SELECT id FROM 'data/silver/part_categories.parquet'").show()
+print("part_categories")
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'data/bronze/part_categories.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'data/silver/part_categories.parquet'").show()
 
-print("parts (bronze, then silver)")
-con.sql("SELECT part_num FROM 'data/bronze/parts.parquet'").show()
-con.sql("SELECT part_num FROM 'data/silver/parts.parquet'").show()
+print("parts")
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'data/bronze/parts.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'data/silver/parts.parquet'").show()
 
-print("part_relationships (bronze, then silver)")
-con.sql("SELECT rel_type FROM 'data/bronze/part_relationships.parquet'").show()
-con.sql("SELECT rel_type FROM 'data/silver/part_relationships.parquet'").show()
+print("part_relationships")
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'data/bronze/part_relationships.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'data/silver/part_relationships.parquet'").show()
 
-print("elements (bronze, then silver)")
-con.sql("SELECT element_id FROM 'data/bronze/elements.parquet'").show()
-con.sql("SELECT element_id FROM 'data/silver/elements.parquet'").show()
+print("elements")
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'data/bronze/elements.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'data/silver/elements.parquet'").show()
 
-print("sets (bronze, then silver)")
-con.sql("SELECT set_num FROM 'data/bronze/sets.parquet'").show()
-con.sql("SELECT set_num FROM 'data/silver/sets.parquet'").show()
+print("sets")
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'data/bronze/sets.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'data/silver/sets.parquet'").show()
 
-print("minifigs (bronze, then silver)")
-con.sql("SELECT fig_num FROM 'data/bronze/minifigs.parquet'").show()
-con.sql("SELECT fig_num FROM 'data/silver/minifigs.parquet'").show()
+print("minifigs")
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'data/bronze/minifigs.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'data/silver/minifigs.parquet'").show()
 
 print("bronze.parquet vs silver.parquet")
-con.sql("SELECT inventory_id FROM 'bronze.parquet'").show()
-con.sql("SELECT inventory_id FROM 'silver.parquet'").show()
+con.sql("SELECT COUNT(*) AS bronze_rows FROM 'bronze.parquet'").show()
+con.sql("SELECT COUNT(*) AS silver_rows FROM 'silver.parquet'").show()
 
 print("========== PART 2: NULL checks on Silver keys (expect false) ==========")
 
