@@ -23,16 +23,6 @@ Final project namo ni for **DS313: Advanced Database Management Systems** (BSDS 
 
 <br>
 
-## 🔗 DS313 ADBMS Topics Covered
-
-* **Columnar Storage & Cloud Economics:** ZSTD Apache Parquet across Bronze, Silver, and Gold.
-* **Relational Joins & Subqueries:** `N:1` `LEFT JOIN`s, FK orphan `LEFT JOIN ... WHERE NULL`, `NOT EXISTS` quarantine, `HAVING COUNT(*) >= 5`.
-* **Data Cleaning:** `DISTINCT`, `TRIM()`, `UPPER()`, `CONCAT()`, 1-indexed `SPLIT_PART()`, `COALESCE()`, sentinel color flags (`-1`, `9999`).
-* **SQL OLAP & Programmability:** `WITH RECURSIVE`, `GROUP BY ROLLUP` + `GROUPING()`, Window Functions (`ROW_NUMBER()`, `SUM() OVER`, `LAG()`), DuckDB SQL Macros, and `mart_data_quality_audit.parquet`.
-* **Identifiers:** Option 3 Hybrid (`BIGINT` internal joins + native `uuidv7()` external IDs).
-
-<br>
-
 ## 🔗 Contributions
 
 | Member | Role | Contributions |
