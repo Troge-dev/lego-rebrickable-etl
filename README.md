@@ -38,7 +38,7 @@ Final project namo ni for **DS313: Advanced Database Management Systems** (BSDS 
 | Member | Role | Contributions |
 | :--- | :--- | :--- |
 | **Rogelio Q. Mandamian III** | Bronze, Integration, Dashboard & Docs | Built `bronze.py` (12-table ZSTD Parquet ingestion + `inventory_parts.csv.gz` GitHub-safe setup), audited and unified `silver.py`/`gold.py`/`verify.py` against DS313 ADBMS modules, created the Pandas-free LEGO-themed Streamlit dashboard (`app.py`), and wrote the documentation. |
-| | | |
+| **Josh T. Ganhinhin** | Silver | Built the Silver layer (`silver.py`): cleaned and standardized tables (`TRIM()`, `DISTINCT`, uppercase `#RRGGBB` hex codes), flattened the `themes` hierarchy with `WITH RECURSIVE`, split `set_num` using `SPLIT_PART()`, kept only the latest inventory per set with `ROW_NUMBER()`, quarantined orphan part rows, and produced `silver.parquet` in ZSTD format. |
 | | | |
 
 ---
