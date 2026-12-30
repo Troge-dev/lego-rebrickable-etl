@@ -3,6 +3,7 @@
 Final project namo ni for **DS313: Advanced Database Management Systems** (BSDS 3A, CITC USTP) — a complete **Medallion ETL pipeline** using **pure raw DuckDB SQL**, **ZSTD Apache Parquet**, and a **Pandas-free Streamlit** dashboard. Zero `pandas` gyud ni tibuok codebase kay gusto namo diretso sa SQL ang tanan transformations para paspas ang queries ug plastar kaayo ang storage.
 
 
+
 ## 🔗 Pipeline Flow
 
 1. **Bronze (`bronze.py`):** Ingests all 12 Rebrickable raw files (`11` CSVs + `inventory_parts.csv.gz` aron GitHub-safe gyapon) into lossless ZSTD Parquet tables, then merges them via `N:1` `LEFT JOIN`s into `bronze.parquet` (**1,577,505 rows**, verified 0 join fan-out).
