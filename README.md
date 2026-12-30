@@ -2,7 +2,6 @@
 
 Final project namo ni for **DS313: Advanced Database Management Systems** (BSDS 3A, CITC USTP) — a complete **Medallion ETL pipeline** using **pure raw DuckDB SQL**, **ZSTD Apache Parquet**, and a **Pandas-free Streamlit** dashboard. Zero `pandas` gyud ni tibuok codebase kay gusto namo diretso sa SQL ang tanan transformations para paspas ang queries ug plastar kaayo ang storage.
 
----
 
 ## 🔗 Pipeline Flow
 
@@ -12,7 +11,6 @@ Final project namo ni for **DS313: Advanced Database Management Systems** (BSDS 
 4. **Verify (`verify.py`):** Runs automated Python `assert`s checking Zero-Pandas compliance, Bronze -> Silver -> Gold row parity, 0 FK orphans across all 3 Gold facts, `ROLLUP` grand-total match (**28,891 sets**), and macro outputs — dili pataka ra og submit kay verified gyud tanan numbers.
 5. **Dashboard (`app.py`):** Single-page Streamlit UI querying `gold_warehouse.duckdb` (`read_only=True`) and `data/gold/*.parquet` directly via `.to_arrow_table()` and plain Python dicts.
 
----
 
 ## 🔗 Expected Insights
 
@@ -21,7 +19,6 @@ Final project namo ni for **DS313: Advanced Database Management Systems** (BSDS 
 * **Catalog vs. BOM Drift:** **9,348 sets (32.4%)** show a variance between printed catalog `num_parts` and actual BOM `regular_qty`, `1` set (`L0002210-1`) has no inventory yet, and `6` orphan BOM lines are isolated cleanly without losing **4,734,101** total bricks.
 * **Set Brick Overlap (`find_similar_sets`):** Pure-SQL self-join on `gold_set_bom` lets you pick any LEGO set and immediately see which other sets share the highest percentage of its bricks.
 
----
 
 ## 🔗 DS313 ADBMS Topics Covered
 
@@ -31,7 +28,6 @@ Final project namo ni for **DS313: Advanced Database Management Systems** (BSDS 
 * **SQL OLAP & Programmability:** `WITH RECURSIVE`, `GROUP BY ROLLUP` + `GROUPING()`, Window Functions (`ROW_NUMBER()`, `SUM() OVER`, `LAG()`), DuckDB SQL Macros, and `mart_data_quality_audit.parquet`.
 * **Identifiers:** Option 3 Hybrid (`BIGINT` internal joins + native `uuidv7()` external IDs).
 
----
 
 ## 🔗 Contributions
 
@@ -41,7 +37,6 @@ Final project namo ni for **DS313: Advanced Database Management Systems** (BSDS 
 | **Josh T. Ganhinhin** | Silver | Built the Silver layer (`silver.py`): cleaned and standardized tables (`TRIM()`, `DISTINCT`, uppercase `#RRGGBB` hex codes), flattened the `themes` hierarchy with `WITH RECURSIVE`, split `set_num` using `SPLIT_PART()`, kept only the latest inventory per set with `ROW_NUMBER()`, quarantined orphan part rows, and produced `silver.parquet` in ZSTD format. |
 | | | |
 
----
 
 ## 🔗 How to Run Locally
 
